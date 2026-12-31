@@ -94,6 +94,8 @@ h1 em{font-weight:500;color:var(--berry)}
 .greeting-copy h2{font:500 clamp(76px,9vw,132px)/.72 var(--font-display);letter-spacing:-.045em;margin:0 0 40px;color:var(--paper)}
 .greeting-copy h2 em{color:var(--gold-light);font-weight:500}
 .greeting-message{font-size:16px;line-height:1.75;max-width:38ch;color:oklch(0.90 0.018 88);margin-bottom:30px}
+.physical-envelope-note{display:inline-flex;align-items:center;gap:10px;margin:-10px 0 24px;padding:11px 16px;border:1px solid oklch(0.79 0.12 82 / .65);background:oklch(0.30 0.06 165 / .72);color:var(--gold-light);font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 8px 28px oklch(0.15 0.04 165 / .18)}
+.physical-envelope-note svg{width:23px;height:23px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .signature{font-family:var(--font-display);font-size:22px;font-style:italic;color:var(--gold-light);position:relative;padding-top:20px;display:inline-block}
 .signature::before{content:"";width:44px;height:1px;background:var(--berry);position:absolute;top:0;left:0}
 .holiday-scene{align-self:end;position:relative;min-width:0}
@@ -189,11 +191,13 @@ h1 em{font-weight:500;color:var(--berry)}
   .greeting-copy{padding:12px 0 0;text-align:center}
   .greeting-overline{font-size:10px;margin-bottom:14px}
   .greeting-copy h2{font-size:76px;line-height:.78;margin-bottom:24px}
-  .greeting-message{font-size:14px;line-height:1.65;max-width:36ch;margin:0 auto 18px}
-  .signature{font-size:18px;padding-top:12px}
+  .greeting-message{font-size:14px;line-height:1.65;max-width:36ch;margin:0 auto 16px}
+  .physical-envelope-note{display:flex;width:fit-content;margin:0 auto 14px;padding:9px 13px;gap:8px;font-size:13px}
+  .physical-envelope-note svg{width:20px;height:20px}
+  .signature{font-size:18px;padding-top:10px}
   .signature::before{left:50%;transform:translateX(-50%)}
   .holiday-scene{margin-top:-6px}
-  .tree-svg{width:min(100%,360px);max-height:38vh;min-height:230px}
+  .tree-svg{width:min(100%,360px);max-height:32vh;min-height:220px}
   .postcard-footer{justify-content:center;text-align:center;min-height:54px;padding-top:12px}
   .postcard-footer>span{display:none}
   .postcard-footer a{font-size:9px}
@@ -211,7 +215,7 @@ h1 em{font-weight:500;color:var(--berry)}
   .envelope-illustration{max-height:220px}
   h1{font-size:40px}
   .greeting-copy h2{font-size:66px}
-  .tree-svg{max-height:34vh}
+  .tree-svg{max-height:30vh}
 }
 @media(min-width:701px) and (max-height:760px){
   .postcard-header{min-height:76px}
