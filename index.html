@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c32">
+  <meta name="description" content="Новогодний конверт с маленьким праздником внутри">
+  <title>Новогодний конверт</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123c32'/%3E%3Cpath d='M32 10l5.5 14.5L53 19l-8.5 13L57 39l-15.5 1L44 55 32 44 20 55l2.5-15L7 39l12.5-7L11 19l15.5 5.5z' fill='%23f3c978'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <main class="envelope-screen" id="envelope-screen">
+    <div class="envelope-layout">
+      <div class="envelope-visual" aria-hidden="true">
+        <div class="postcard-note">с любовью,<br>от Деда Мороза</div>
+        <svg class="envelope-illustration" viewBox="0 0 560 400" fill="none">
+          <path class="envelope-shadow" d="M63 116h434v248H63z"/>
+          <path class="envelope-back" d="M56 105h448v250H56z"/>
+          <path class="envelope-letter" d="M83 64h394v245H83z"/>
+          <path class="letter-rule" d="M126 117h206M126 148h265M126 179h180"/>
+          <path class="envelope-front" d="M56 105l224 171 224-171v250H56z"/>
+          <path class="envelope-fold" d="M56 355l166-145M504 355L338 210"/>
+          <g class="envelope-seal">
+            <circle cx="280" cy="277" r="42"/>
+            <path d="M280 251l6.5 16.5 17.5 1-13.2 11.2 4 17-14.8-9.4-14.8 9.4 4-17-13.2-11.2 17.5-1z"/>
+          </g>
+          <path class="envelope-flap" d="M56 105l224 171 224-171H56z"/>
+          <path class="envelope-stamp" d="M417 128h51v61h-51z"/>
+          <path class="stamp-tree" d="M443 138l-14 19h8l-12 15h36l-12-15h8z"/>
+        </svg>
+        <div class="visual-caption"><span></span> доставить лично и вскрыть в хорошем настроении</div>
+      </div>
+
+      <section class="consent-panel" aria-labelledby="consent-title">
+        <div class="tiny-star" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 2l3.2 10.8L30 16l-10.8 3.2L16 30l-3.2-10.8L2 16l10.8-3.2z"/></svg>
+        </div>
+        <p class="eyebrow">Важное уведомление</p>
+        <h1 id="consent-title">Здесь вас ждёт<br><em>маленький праздник</em></h1>
+        <p class="consent-copy">Но прежде — одна формальность. Открывая этот конверт, вы соглашаетесь с <button class="text-link" id="open-agreement" type="button">пользовательским соглашением</button>.</p>
+        <button class="primary-button" id="open-envelope" type="button">
+          <span>Открыть конверт</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="sound-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13M9 8l10-2"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+          После открытия включится музыка
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <section class="greeting" id="greeting" aria-labelledby="greeting-title" hidden>
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+    <div class="glow glow-one" aria-hidden="true"></div>
+    <div class="glow glow-two" aria-hidden="true"></div>
+
+    <header class="postcard-header">
+      <p><span class="header-star" aria-hidden="true">✦</span> специально для вас</p>
+      <button class="music-toggle" id="music-toggle" type="button" aria-label="Выключить музыку" aria-pressed="true">
+        <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15 9a4 4 0 010 6M18 6a8 8 0 010 12"/></svg>
+        <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6"/></svg>
+        <span id="music-label">Музыка включена</span>
+      </button>
+    </header>
+
+    <div class="postcard-layout">
+      <div class="greeting-copy">
+        <p class="greeting-overline">Ёлочка, зажги огоньки!</p>
+        <h2 id="greeting-title">С Новым<br><em>годом!</em></h2>
+        <p class="greeting-message">Пусть в новом году будет больше поводов радовать себя — просто так, без причины. Этот маленький подарок — первый из них.</p>
+        <div class="signature">С теплом и наилучшими пожеланиями</div>
+      </div>
+
+      <div class="holiday-scene" aria-hidden="true">
+        <svg class="tree-svg" viewBox="0 0 520 560" fill="none">
+          <defs>
+            <linearGradient id="tree-fill" x1="260" y1="95" x2="260" y2="475" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2b7660"/>
+              <stop offset="1" stop-color="#174a3c"/>
+            </linearGradient>
+            <radialGradient id="star-fill">
+              <stop stop-color="#fff4c4"/>
+              <stop offset="1" stop-color="#e8b855"/>
+            </radialGradient>
+            <filter id="soft-glow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="7" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <ellipse class="ground-shadow" cx="270" cy="497" rx="205" ry="25"/>
+          <g class="tree">
+            <path class="tree-trunk" d="M244 431h36v62h-36z"/>
+            <path class="tree-layer layer-one" d="M260 94L176 244h168L260 94z"/>
+            <path class="tree-layer layer-two" d="M260 166L146 348h228L260 166z"/>
+            <path class="tree-layer layer-three" d="M260 245L112 453h296L260 245z"/>
+            <path class="garland garland-one" d="M199 236c35 23 82 29 126 5"/>
+            <path class="garland garland-two" d="M165 337c59 36 133 40 193 6"/>
+            <path class="garland garland-three" d="M142 423c74 38 162 41 236 2"/>
+            <g class="ornaments">
+              <circle class="ornament red delay-1" cx="234" cy="212" r="7"/>
+              <circle class="ornament gold delay-2" cx="286" cy="246" r="6"/>
+              <circle class="ornament white delay-3" cx="207" cy="307" r="7"/>
+              <circle class="ornament red delay-4" cx="303" cy="320" r="8"/>
+              <circle class="ornament gold delay-1" cx="257" cy="355" r="6"/>
+              <circle class="ornament gold delay-3" cx="173" cy="400" r="7"/>
+              <circle class="ornament red delay-2" cx="337" cy="404" r="7"/>
+              <circle class="ornament white delay-4" cx="240" cy="434" r="6"/>
+              <circle class="ornament red delay-1" cx="290" cy="445" r="6"/>
+            </g>
+            <path class="tree-star" filter="url(#soft-glow)" d="M260 58l9.3 23.6 25.2 1.7-19.2 16.1 6.2 24.4-21.5-13.5-21.5 13.5 6.2-24.4-19.2-16.1 25.2-1.7z"/>
+          </g>
+          <g class="gift gift-left">
+            <path class="gift-box red-box" d="M77 449h104v75H77z"/>
+            <path class="gift-lid" d="M69 433h120v25H69z"/>
+            <path class="gift-ribbon gold-ribbon" d="M120 433h18v91h-18zM69 449h120v12H69z"/>
+            <path class="gift-bow gold-stroke" d="M129 433c-32-9-41-34-26-39 14-5 25 14 26 39zm0 0c32-9 41-34 26-39-14-5-25 14-26 39z"/>
+          </g>
+          <g class="gift gift-right">
+            <path class="gift-box cream-box" d="M367 460h88v62h-88z"/>
+            <path class="gift-lid cream-lid" d="M360 446h102v21H360z"/>
+            <path class="gift-ribbon red-ribbon" d="M403 446h16v76h-16zM360 458h102v11H360z"/>
+            <path class="gift-bow red-stroke" d="M411 446c-26-8-34-28-22-33 12-4 21 12 22 33zm0 0c26-8 34-28 22-33-12-4-21 12-22 33z"/>
+          </g>
+          <g class="little-sparkles">
+            <path d="M90 258v22M79 269h22M428 300v18M419 309h18M408 161v26M395 174h26M120 151v14M113 158h14"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <footer class="postcard-footer">
+      <span>Пусть всё задуманное сбудется</span>
+      <a href="https://commons.wikimedia.org/wiki/File:Tchaikovsky_-_Dance_of_the_Sugar_Plum_Fairy_-_The_Nutcracker.ogg" target="_blank" rel="noopener noreferrer">Музыка: П. И. Чайковский, «Щелкунчик» · CC BY 3.0</a>
+    </footer>
+  </section>
+
+  <dialog class="agreement-dialog" id="agreement-dialog" aria-labelledby="agreement-title">
+    <div class="agreement-topline">
+      <span>Новогодний конверт · редакция от 31 декабря</span>
+      <button class="icon-button" id="close-agreement" type="button" aria-label="Закрыть соглашение">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="agreement-content">
+      <p class="document-label">Документ № 01</p>
+      <h2 id="agreement-title">Пользовательское<br>соглашение</h2>
+      <p class="agreement-intro">Настоящее Соглашение регулирует порядок вскрытия новогоднего конверта и надлежащее использование его содержимого. Мы понимаем, что в преддверии праздника хочется скорее перейти к подаркам, поэтому постарались обойтись без излишне сложных юридических формулировок. Тем не менее просим отнестись к изложенному ниже со всей серьёзностью, на какую способен человек, держащий в руках новогодний конверт.</p>
+
+      <section>
+        <h3>1. Общие положения</h3>
+        <p>1.1. Вскрывая конверт и получая его содержимое (далее — «Подарок»), вы подтверждаете, что ознакомились с условиями настоящего Соглашения и принимаете их полностью.</p>
+        <p>1.2. Подарок передаётся вам лично, от чистого сердца и без каких-либо скрытых обязательств, кроме прямо перечисленных ниже.</p>
+      </section>
+
+      <section>
+        <h3>2. Целевое использование Подарка</h3>
+        <p>2.1. Вы обязуетесь потратить полученные деньги <strong>исключительно на себя</strong>.</p>
+        <p>2.2. Деньги предназначены только для вещей и впечатлений, которые приносят вам удовольствие и которые вы бы не позволили себе купить на обычные деньги.</p>
+        <p>2.3. Оплата счетов, бытовых необходимостей, исключительно практичных покупок, подарков другим людям, а также пополнение сбережений «на всякий случай» настоящим Соглашением не предусмотрены.</p>
+        <p>2.4. Сомневаетесь, подходит ли покупка? Спросите себя: «Я действительно этого хочу или просто считаю, что так надо?». Во втором случае выберите что-нибудь более приятное.</p>
+      </section>
+
+      <section>
+        <h3>3. Дополнительные средства и хранение</h3>
+        <p>3.1. Вы можете добавить к Подарку собственные деньги, если это помогает приобрести желаемую вещь или впечатление, соответствующие разделу 2.</p>
+        <p>3.2. До момента покупки Подарок и добавленные к нему средства должны храниться <strong>только в этом конверте</strong>. Перекладывать их в другие конверты, кошельки, копилки и на банковские счета не допускается.</p>
+        <p>3.3. После покупки конверт разрешается оставить на память. Хорошее настроение прилагается без ограничения срока действия.</p>
+      </section>
+
+      <section>
+        <h3>4. Заключительные положения</h3>
+        <p>4.1. Соглашение вступает в силу в момент вскрытия физического конверта и действует до полного исполнения его главной цели — вашего искреннего удовольствия.</p>
+        <p>4.2. Все спорные вопросы решаются в пользу удовольствия, радости и маленьких праздников без повода.</p>
+        <p class="agreement-ending">С наступающим. Побалуйте себя — вы этого достойны.</p>
+      </section>
+    </div>
+    <button class="secondary-button" id="accept-and-close" type="button">Всё понятно</button>
+  </dialog>
+
+  <audio id="holiday-music" loop preload="none">
+    <source src="./audio/sugar-plum-fairy.mp3" type="audio/mpeg">
+    <source src="./audio/sugar-plum-fairy.ogg" type="audio/ogg">
+  </audio>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
