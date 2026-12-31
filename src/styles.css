@@ -127,7 +127,7 @@ h1 em{font-weight:500;color:var(--berry)}
 .postcard-footer a{text-underline-offset:3px;text-decoration-color:oklch(0.78 0.02 88 / .5);transition:color .18s ease}
 .postcard-footer a:hover{color:var(--gold-light)}
 
-.agreement-dialog{width:min(680px,calc(100% - 32px));max-height:min(88dvh,900px);margin:auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0;box-shadow:0 24px 80px oklch(0.18 0.03 165 / .25);overflow:auto}
+.agreement-dialog{position:fixed;inset:0;width:min(680px,calc(100% - 32px));height:min(88vh,900px);height:min(88dvh,900px);max-height:none;margin:auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0;box-shadow:0 24px 80px oklch(0.18 0.03 165 / .25);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .agreement-dialog::backdrop{background:oklch(0.20 0.04 165 / .72);backdrop-filter:blur(5px)}
 .agreement-dialog[open]{animation:dialog-in .22s ease-out both}
 .agreement-topline{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 16px 12px 28px;gap:12px}
@@ -148,7 +148,7 @@ h1 em{font-weight:500;color:var(--berry)}
 .secondary-button:hover{background:var(--pine-900);color:var(--paper)}
 
 @keyframes reveal{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
-@keyframes dialog-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes dialog-in{from{opacity:0}to{opacity:1}}
 @keyframes tree-in{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes branch-in{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
 @keyframes gift-in{from{opacity:0;transform:translateY(28px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -197,6 +197,8 @@ h1 em{font-weight:500;color:var(--berry)}
   .postcard-footer{justify-content:center;text-align:center;min-height:54px;padding-top:12px}
   .postcard-footer>span{display:none}
   .postcard-footer a{font-size:9px}
+  .agreement-dialog{width:calc(100% - 24px);height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none;margin:12px auto;animation:none}
+  .agreement-dialog[open]{animation:none}
   .agreement-content{padding:28px 24px 12px}
   .agreement-content h2{font-size:40px}
   .agreement-intro{font-size:14px}
